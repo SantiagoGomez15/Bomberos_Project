@@ -1,15 +1,17 @@
-create table bomberos_project.PRICE (
+create table bomberos_project.PRODUCTS (
 	ID INT auto_increment primary key,
-	TYPES Varchar(10) not null unique,
+	TYPES Varchar(30) not null unique,
 	PRICES decimal(10,2) not null
 )
 
 
-insert into bomberos_project.PRICE( TYPES, PRICES)
-values ("Moto", 3000),
+insert into bomberos_project.PRODUCTS( TYPES, PRICES)
+values ("Kit de carretera", 45000)
 	   ("Bicicleta",1500)
+	   ("Kit de carretera", 45000)
 	   
-CREATE TABLE bomberos_project.USERS (
+	   
+CREATE TABLE USERS (
     ID          INT AUTO_INCREMENT PRIMARY KEY,
     NAME        VARCHAR(100) NOT NULL,
     LAST_NAME   VARCHAR(100) NOT NULL,
@@ -21,10 +23,10 @@ CREATE TABLE bomberos_project.USERS (
 )
 
 
-insert into bomberos_project.USERS(NAME,LAST_NAME, EMAIL, PASSWORD , ROL)
+insert into USERS(NAME,LAST_NAME, EMAIL, PASSWORD , ROL)
 VALUES("PRUEBA","PRUEBA","PRUEBA@PRUEBA.COM","123456","admin")
 
-CREATE TABLE bomberos_project.REGISTERS (
+CREATE TABLE REGISTERS (
     ID          INT AUTO_INCREMENT PRIMARY KEY,
     PLATE       VARCHAR(10) NOT NULL,
     TYPE_ID     INT NOT NULL, # GUARDA EL NUMERO DE LA TARIFA SI ES BICI O ES MOTO
@@ -32,10 +34,11 @@ CREATE TABLE bomberos_project.REGISTERS (
     CHECK_OUT     DATETIME NULL,
     PRICE_       DECIMAL(10,2) NULL,
     USERS_ID  INT NULL,
-    FOREIGN KEY (TYPE_ID) REFERENCES PRICE(id),
+    FOREIGN KEY (TYPE_ID) REFERENCES PRODUCTS(id),
     FOREIGN KEY (USERS_ID) REFERENCES USERS(id)
  )
  
+
  insert into bomberos_project.registers (PLATE, TYPE_ID, USERS_ID)
  VALUES("ABC12A",1,1)
  
