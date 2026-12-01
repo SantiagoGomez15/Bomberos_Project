@@ -1,8 +1,5 @@
-pydantic      ==  2.14.4
-pydantic_core ==  2.50.5
-PyMySQL       ==  1.2.4
-SQLAlchemy    ==  2.1.9
-starlette     ==  1.10.0
-typing_extensions ==  4.16.0
-typing-inspection ==  0.4.5
-uvicorn       ==  0.54.0
+Flask==3.1.2
+Flask-Cors==6.0.1
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.43
+PyMySQL==1.1.2
